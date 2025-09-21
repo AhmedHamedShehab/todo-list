@@ -1,0 +1,85 @@
+.slider-container {
+  border: 1px solid #dcdcdc;
+  padding: 25px;
+  margin: 20px auto;
+  text-align: center;
+  border-radius: 12px;
+  background-color: #fefefe;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  max-width: 600px; /* Constrain width for better look */
+}
+
+.slider-content {
+  min-height: 90px; /* Ensure consistent height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.task-name-display {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #2c3e50; /* Darker text for readability */
+  margin: 0;
+  word-break: break-word; /* Break long words */
+  padding: 0 10px;
+}
+
+.task-status {
+  font-size: 1em;
+  color: #7f8c8d;
+  margin-top: 8px;
+}
+
+.completed-status {
+  color: #27ae60; /* Green for completed */
+  font-weight: bold;
+}
+
+.pending-status {
+  color: #f39c12; /* Orange for pending */
+  font-weight: bold;
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* Space between buttons and counter */
+  margin-top: 15px;
+}
+
+.slider-controls .btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: background-color 0.2s ease;
+}
+
+.slider-controls .btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.slider-controls .btn-secondary:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+.task-counter {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #34495e;
+  min-width: 60px; /* To prevent jumping */
+}
+
+.no-tasks-message {
+  font-size: 1.1em;
+  color: #888;
+  padding: 20px;
+}

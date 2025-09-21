@@ -1,0 +1,25 @@
+<div class="slider-container">
+  @if (tasks.length > 0) {
+    <div class="slider-content">
+      <p class="task-name-display">{{ tasks[currentIndex()].taskName }}</p>
+      <p class="task-status">
+        Status:
+        <span
+          [ngClass]="{
+            'completed-status': tasks[currentIndex()].isCompleted,
+            'pending-status': !tasks[currentIndex()].isCompleted
+          }"
+        >
+          {{ tasks[currentIndex()].isCompleted ? 'Completed' : 'Pending' }}
+        </span>
+      </p>
+    </div>
+    <div class="slider-controls">
+      <button class="btn btn-secondary" (click)="goToPrevious()">Previous</button>
+      <span class="task-counter">{{ currentIndex() + 1 }} / {{ tasks.length }}</span>
+      <button class="btn btn-secondary" (click)="goToNext()">Next</button>
+    </div>
+  } @else {
+    <p class="no-tasks-message">No tasks to display in the slider.</p>
+  }
+</div>

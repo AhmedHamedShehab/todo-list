@@ -1,0 +1,85 @@
+<div class="registration-container">
+  <h2>Register</h2>
+  <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)">
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        ngModel
+        required
+        minlength="3"
+        class="form-control"
+        [(ngModel)]="registrationData.username"
+        #username="ngModel"
+      />
+      <div *ngIf="username.invalid && (username.dirty || username.touched)" class="text-danger">
+        <div *ngIf="username.errors?.['required']">Username is required.</div>
+        <div *ngIf="username.errors?.['minlength']">Username must be at least 3 characters.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        ngModel
+        required
+        email
+        class="form-control"
+        [(ngModel)]="registrationData.email"
+        #email="ngModel"
+      />
+      <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-danger">
+        <div *ngIf="email.errors?.['required']">Email is required.</div>
+        <div *ngIf="email.errors?.['email']">Please enter a valid email.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        ngModel
+        required
+        minlength="6"
+        class="form-control"
+        [(ngModel)]="registrationData.password"
+        #password="ngModel"
+      />
+      <div *ngIf="password.invalid && (password.dirty || password.touched)" class="text-danger">
+        <div *ngIf="password.errors?.['required']">Password is required.</div>
+        <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="confirmPassword" class="form-label">Confirm Password</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        ngModel
+        required
+        class="form-control"
+        [(ngModel)]="registrationData.confirmPassword"
+        #confirmPassword="ngModel"
+      />
+      <div *ngIf="confirmPassword.invalid && (confirmPassword.dirty || confirmPassword.touched)" class="text-danger">
+        <div *ngIf="confirmPassword.errors?.['required']">Confirm Password is required.</div>
+      </div>
+      <div *ngIf="registrationData.password !== registrationData.confirmPassword && (confirmPassword.dirty || confirmPassword.touched)" class="text-danger">
+        Passwords do not match.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid || registrationData.password !== registrationData.confirmPassword">
+      Register
+    </button>
+  </form>
+</div>
